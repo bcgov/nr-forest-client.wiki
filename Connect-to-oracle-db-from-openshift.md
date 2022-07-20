@@ -15,7 +15,7 @@ This document lists the steps to config openshift to enable the connection to or
 #### **3. Create the wallet using the signed certificates**  
    There are two ways to create the wallet, the first one is using the Oracle Fusion middleware (this need a full oracle fusion middleware install), the second one is using the SQLCL (light install with some java scripts)  
      
-   **3.1 Method one: using the Oracle Fusion middleware**  
+   3.1 Method one: using the Oracle Fusion middleware  
 
      - Download [Oracle Fusion middleware](https://www.oracle.com/ca-en/middleware/technologies/fusionmiddleware-downloads.html) to get orapki command line tool  
   
@@ -42,7 +42,7 @@ This document lists the steps to config openshift to enable the connection to or
        ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/chain.crt -auto_login_only. 
        ```  
      
-   **3.2 Method two: using SQLCL**  
+   3.2 Method two: using SQLCL    
 
      - Install [SQLCL](https://www.oracle.com/database/technologies/appdev/sqlcl.html) for pre-requisite libs   
   
