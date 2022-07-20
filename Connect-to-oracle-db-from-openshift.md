@@ -8,45 +8,47 @@ This document lists the steps to config openshift to enable the connection to or
    keytool -certreq  -keyalg RSA -file cert.csr -keystore keystore.p12 -alias orakey
    ```
    CN is common name, could use the abbreviation of the project name. Keystore password is the default one “changeit”. More info about keytool command options is [here](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/keytool.html)  
+  
 2. DBA will provide a signed root certificate, a chain certificate, a user certificate and a server certificate (maybe), they are .crt files    
+  
 3. Create the wallet using the signed certificates  
-   There are two ways to create the wallet, the first one is using the Oracle Fusion middleware (this need a full oracle fusion middleware install), the second one is using the SQLCL (light install with some java scripts)
-   3.1 Method one: using the Oracle Fusion middleware 
+   There are two ways to create the wallet, the first one is using the Oracle Fusion middleware (this need a full oracle fusion middleware install), the second one is using the SQLCL (light install with some java scripts)  
+   3.1 Method one: using the Oracle Fusion middleware  
        - Download [Oracle Fusion middleware](https://www.oracle.com/ca-en/middleware/technologies/fusionmiddleware-downloads.html) to get orapki command line tool  
        - Install [java](https://www.java.com/en/download/) if don’t have  
        - Open a terminal go to the download folder, run `java -jar fmw_14.1.1.0.0_wls_lite_quick_generic.jar` to install the oracle fusion middle ware, this will create a ‘wls1411’ folder and have all the files in it  
        - Check where the java runtime is, for Mac user, run `/usr/libexec/java_home`, for example it returns ‘/Library/Java/JavaVirtualMachines/jdk-11.0.15.1.jdk/Contents/Home’ 
        - Set the java home env variable, run `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.15.1.jdk/Contents/Home`, this will set the env variable works temporarily, so if open a new terminal window, need to rerun this  
        - Run the following command  
-         ```
-         # Create a wallet
-         ./orapki wallet create -wallet ./wallet -auto_login_only
-
-         # Add a trusted certificate to the wallet
-         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/root.crt -auto_login_only
-
-         # Add a server certificate
-         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/server.crt -auto_login_only
-
-         # Add a chain certificate
-         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/chain.crt -auto_login_only
-         ```
-   3.2 Method two: using SQLCL
-       - Install [SQLCL](https://www.oracle.com/database/technologies/appdev/sqlcl.html) for pre-requisite libs  
+         ```  
+         # Create a wallet  
+         ./orapki wallet create -wallet ./wallet -auto_login_only  
+  
+         # Add a trusted certificate to the wallet  
+         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/root.crt -auto_login_only  
+  
+         # Add a server certificate  
+         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/server.crt -auto_login_only  
+  
+         # Add a chain certificate  
+         ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/chain.crt -auto_login_only. 
+         ```  
+   3.2 Method two: using SQLCL  
+       - Install [SQLCL](https://www.oracle.com/database/technologies/appdev/sqlcl.html) for pre-requisite libs   
        - Install [java](https://www.java.com/en/download/) if don’t have  
-       - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat] file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example
-         ```
-         #!/bin/bash
-         # set classpath for orapki - align this to your local SQLcl installation
-         SQLCL=[directory of sqlcl folder]
-         CLASSPATH=${SQLCL}/oraclepki.jar:${SQLCL}/osdt_core.jar:${SQLCL}/osdt_cert.jar
-         # simulate orapki command
-         java -classpath ${CLASSPATH} oracle.security.pki.textui.OraclePKITextUI "$@"
-         ```
-       - Use the orapki file to create the wallet, suppose the orapki.sh and certificates are in the same directory. The following is the example for Mac user, for Windows user, check the nris example
-         ```
-         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert root.crt -auto_login_only
-         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert chain.crt -auto_login_only
-         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert server.crt -auto_login_only
-         ```
+       - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat] file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example  
+         ```  
+         #!/bin/bash  
+         # set classpath for orapki - align this to your local SQLcl installation. 
+         SQLCL=[directory of sqlcl folder]  
+         CLASSPATH=${SQLCL}/oraclepki.jar:${SQLCL}/osdt_core.jar:${SQLCL}/osdt_cert.jar  
+         # simulate orapki command  
+         java -classpath ${CLASSPATH} oracle.security.pki.textui.OraclePKITextUI "$@"  
+         ```  
+       - Use the orapki file to create the wallet, suppose the orapki.sh and certificates are in the same directory. The following is the example for Mac user, for Windows user, check the nris example  
+         ```  
+         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert root.crt -auto_login_only  
+         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert chain.crt -auto_login_only  
+         bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert server.crt -auto_login_only  
+         ```  
          
