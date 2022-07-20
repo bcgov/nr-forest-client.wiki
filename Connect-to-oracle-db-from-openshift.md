@@ -50,7 +50,7 @@ This document lists the steps to config openshift to enable the connection to or
   
   - Install [java](https://www.java.com/en/download/) if don’t have  
   
-  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat] file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example  
+  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the orapki.bat file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example. For Linux user, check the discussion under this [post](https://ogobrecht.com/posts/2020-07-29-how-to-use-mkstore-and-orapki-with-oracle-instant-client/)  
     ```  
     #!/bin/bash  
     # set classpath for orapki - align this to your local SQLcl installation. 
