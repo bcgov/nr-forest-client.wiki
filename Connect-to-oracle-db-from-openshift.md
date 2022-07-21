@@ -73,9 +73,9 @@ This document lists the steps to config openshift to enable the connection to or
          
 ### **4. Upload wallet to openshift and config container**  
   - Login to the namespace
-  - Create a configmap called ora-wallet (could use any name) to store the wallet `oc create configmap ora-wallet --from-file=./wallet`
-  - In the backend docker file, add a step to create a empty wallet directory `cd /opt/oracle/ && mkdir wallet`, and it could be anywhere
-  - In the backend container yaml file, add the volume claim for the config map, and mount the volume to the wallet directory created above. So the certificate wallet in the configmap will be copied over to the expected place
+  - Create a configmap called ora-wallet (could use any name) to store the wallet `oc create configmap ora-wallet --from-file=./wallet`, --from-file is from the directory where the wallet is at
+  - In the backend docker file, add a step to create a empty wallet directory `cd /opt/oracle/ && mkdir wallet`, this could be anywhere
+  - In the backend container yaml file, add the volume claim for the config map, and mount the volume to the wallet directory created above. So the certificate wallet in the configmap will be copied over to the expected location
     ```
     spec:
       volumes:
@@ -92,3 +92,7 @@ This document lists the steps to config openshift to enable the connection to or
     WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY="/opt/oracle/wallet")))
     ```
   - In the backend docker file, copy the sqlnet.ora file to the 'network/admin' directory under where the oracle instant client is installed `cp sqlnet.ora /opt/oracle/instantclient*/network/admin/`. Could check the docker file in our repo locates at `backend/Dockerfile`
+
+### **Note for running application locally** 
+- If run the application locally, the sqlnet.ora file need to be copied to where the oracle instalt client is installed locally, for example under `/Users/username/Downloads/instantclient_19_8/network/admin`
+- Also the wallet localtion in the sqlnet.ora need to be the place where the wallet is stored locally
