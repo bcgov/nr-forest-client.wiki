@@ -1,4 +1,4 @@
-This document lists the steps to config openshift to enable the connection to oracle db, followed by the [example from NRIS team](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/WALLET.md) and the [example from Zero team](https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/Manage+oracle+listener+certificates)
+This document lists the steps to config openshift to enable the connection to oracle db using Nodejs, followed by the [example from NRIS team](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/WALLET.md) and the [example from Zero team](https://apps.nrs.gov.bc.ca/int/confluence/display/ZERO/Manage+oracle+listener+certificates)
 
 ### **1. Generate a csr file and send to DBA**
   Run the following command 
@@ -14,7 +14,7 @@ This document lists the steps to config openshift to enable the connection to or
   A root certificate, a chain certificate, a user certificate and a server certificate     
   
 ### **3. Create the wallet using the signed certificates**  
-  There are two ways to create the wallet, the first one is using the Oracle Fusion middleware (this need a full oracle fusion middleware install), the second one is using the SQLCL (light install with some java scripts)  
+  There are two ways to create the wallet, the first one is using the Oracle Fusion middleware (need a full oracle fusion middleware install to get the orapki command line tool), the second one is using the SQLCL (light install with some java scripts to simulate the behavior of orapki command line tool)  
     
   **3.1 Method one: using the Oracle Fusion middleware**  
 
@@ -28,7 +28,7 @@ This document lists the steps to config openshift to enable the connection to or
   
   - Set the java home env variable, run `export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.15.1.jdk/Contents/Home`, this will set the env variable works temporarily, so if open a new terminal window, need to rerun this  
   
-  - Run the following command  
+  - Run the following command under the the directory `/Downloads/wls1411/oracle_common/bin/`  
     ```
     # Create a wallet  
     ./orapki wallet create -wallet ./wallet -auto_login_only  
@@ -41,6 +41,9 @@ This document lists the steps to config openshift to enable the connection to or
 
     # Add a chain certificate  
     ./orapki wallet add -wallet ./wallet -trusted_cert -cert /Users/cmeng/Downloads/chain.crt -auto_login_only
+
+    # To display the wallet content
+    ./orapki wallet display -wallet ./wallet -auto_login_only
     ```
 
      
@@ -50,7 +53,7 @@ This document lists the steps to config openshift to enable the connection to or
   
   - Install [java](https://www.java.com/en/download/) if don’t have  
   
-  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the orapki.bat file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example. For Linux user, check the discussion under this [post](https://ogobrecht.com/posts/2020-07-29-how-to-use-mkstore-and-orapki-with-oracle-instant-client/)  
+  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat] file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example. For Linux user, check the discussion under this [post](https://ogobrecht.com/posts/2020-07-29-how-to-use-mkstore-and-orapki-with-oracle-instant-client/)    
     ```  
     #!/bin/bash  
     # set classpath for orapki - align this to your local SQLcl installation. 
@@ -62,8 +65,12 @@ This document lists the steps to config openshift to enable the connection to or
   
   - Use the orapki file to create the wallet, suppose the orapki.sh and certificates are in the same directory. The following is the example for Mac user, for Windows user, check the nris example  
     ```  
+    bash ./orapki.sh wallet create -wallet ./wallet -auto_login_only
     bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert root.crt -auto_login_only  
     bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert chain.crt -auto_login_only  
     bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert server.crt -auto_login_only  
     ```  
          
+### **4. Upload wallet to openshift and config container**  
+  - Login to the namespace
+  - Create a configmap to store the wallet `oc create configmap ora-wallet --from-file=./wallet`
