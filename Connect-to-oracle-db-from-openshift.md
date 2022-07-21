@@ -87,7 +87,8 @@ This document lists the steps to config openshift to enable the connection to or
             - name: ora-wallet-volume
               mountPath: "/opt/oracle/wallet/"
     ```
-  - In the backend docker file, copy the sqlnet.ora file to the 'network/admin' directory under where the oracle instant client is installed `/opt/oracle/instantclient*/network/admin`, and inside the sqlnet.ora file, set the wallet location. Could check the sqlnet.ora file in our repo, locates at `backend/src/sqlnet.ora` as well as the docker file locates at `backend/Dockerfile`
+  - Inside the sqlnet.ora file, set the wallet location. Could check the sqlnet.ora file in our repo, locates at `backend/src/sqlnet.ora` 
     ```
     WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY="/opt/oracle/wallet")))
     ```
+  - In the backend docker file, copy the sqlnet.ora file to the 'network/admin' directory under where the oracle instant client is installed `cp sqlnet.ora /opt/oracle/instantclient*/network/admin/`. Could check the docker file in our repo locates at `backend/Dockerfile`
