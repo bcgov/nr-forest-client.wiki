@@ -87,7 +87,7 @@ This document lists the steps to config openshift to enable the connection to or
             - name: ora-wallet-volume
               mountPath: "/opt/oracle/wallet/"
     ```
-  - Inside the sqlnet.ora file, set the wallet location. Could check the sqlnet.ora file in our repo, locates at `backend/src/sqlnet.ora` 
+  - Inside the sqlnet.ora file, set the wallet location to be the same as above. Could check the sqlnet.ora file in our repo, locates at `backend/src/sqlnet.ora` 
     ```
     WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY="/opt/oracle/wallet")))
     ```
