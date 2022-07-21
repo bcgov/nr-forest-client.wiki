@@ -53,7 +53,7 @@ This document lists the steps to config openshift to enable the connection to or
   
   - Install [java](https://www.java.com/en/download/) if don’t have  
   
-  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat] file [here](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) from the nris team example. For Linux user, check the discussion under this [post](https://ogobrecht.com/posts/2020-07-29-how-to-use-mkstore-and-orapki-with-oracle-instant-client/)    
+  - For Mac user, create a orapki.sh file with the following content, update the 'SQLCL=' line to be the directory of the lib folder in the sqlcl folder, for example "/Users/username/Downloads/sqlcl/lib". For Windows user, use the [orapki.bat](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/orapki.bat) file from the nris team example. For Linux user, check the discussion under this [post](https://ogobrecht.com/posts/2020-07-29-how-to-use-mkstore-and-orapki-with-oracle-instant-client/)    
     ```  
     #!/bin/bash  
     # set classpath for orapki - align this to your local SQLcl installation. 
@@ -63,7 +63,7 @@ This document lists the steps to config openshift to enable the connection to or
     java -classpath ${CLASSPATH} oracle.security.pki.textui.OraclePKITextUI "$@"  
     ```  
   
-  - Use the orapki file to create the wallet, suppose the orapki.sh and certificates are in the same directory. The following is the example for Mac user, for Windows user, check the nris example  
+  - Use the orapki file to create the wallet, suppose the orapki.sh and certificates are in the same directory. The following is the example for Mac user. For Windows user, check the [nris example](https://github.com/bcgov/mds/blob/develop/services/nris-api/backend/WALLET.md#create-the-wallet-and-add-certifications)  
     ```  
     bash ./orapki.sh wallet create -wallet ./wallet -auto_login_only
     bash ./orapki.sh wallet add -wallet ./wallet -trusted_cert -cert root.crt -auto_login_only  
@@ -73,4 +73,21 @@ This document lists the steps to config openshift to enable the connection to or
          
 ### **4. Upload wallet to openshift and config container**  
   - Login to the namespace
-  - Create a configmap to store the wallet `oc create configmap ora-wallet --from-file=./wallet`
+  - Create a configmap called ora-wallet (could use any name) to store the wallet `oc create configmap ora-wallet --from-file=./wallet`
+  - In the backend docker file, add a step to create a empty wallet directory `cd /opt/oracle/ && mkdir wallet`, and it could be anywhere
+  - In the backend container yaml file, add the volume claim for the config map, and mount the volume to the wallet directory created above. So the certificate wallet in the configmap will be copied over to the expected place
+    ```
+    spec:
+      volumes:
+        - name: ora-wallet-volume
+          configMap:
+            name: ora-wallet
+      containers:
+        - volumeMounts:
+            - name: ora-wallet-volume
+              mountPath: "/opt/oracle/wallet/"
+    ```
+  - In the backend docker file, copy the sqlnet.ora file to the 'network/admin' directory under where the oracle instant client is installed `/opt/oracle/instantclient*/network/admin`, and inside the sqlnet.ora file, set the wallet location. Could check the sqlnet.ora file in our repo, locates at `backend/src/sqlnet.ora` as well as the docker file locates at `backend/Dockerfile`
+    ```
+    WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY="/opt/oracle/wallet")))
+    ```
