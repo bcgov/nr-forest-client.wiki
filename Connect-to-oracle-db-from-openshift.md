@@ -95,4 +95,4 @@ This document lists the steps to config openshift to enable the connection to or
 
 ### **Note for running application locally** 
 - If run the application locally, the sqlnet.ora file need to be copied to where the oracle instalt client is installed locally, for example under `/Users/username/Downloads/instantclient_19_8/network/admin`
-- Also the wallet localtion in the sqlnet.ora need to be the place where the wallet is stored locally
+- Also the wallet location in the sqlnet.ora need to be the place where the wallet is stored locally
