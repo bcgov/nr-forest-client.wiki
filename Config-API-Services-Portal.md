@@ -33,7 +33,8 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     ```
     **Note**: If you are running it on Windows, you can save this file as .sh and run it in the command line like this: bash my_file.sh
 
-    This will generate a service configuration file  
+    This will generate a service configuration file.
+
     **Add the Network Policy to the Namespace:**
     ```
     kind: NetworkPolicy
