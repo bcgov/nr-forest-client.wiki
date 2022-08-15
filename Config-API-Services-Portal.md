@@ -1,7 +1,9 @@
 This document introduces the steps to setup the [API Services Portal](https://api-gov-bc-ca.test.api.gov.bc.ca/) to manage api access, and explains the required parameters, followed by the official documentation [API Provider User Journey](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/).
 
 1. Register a new namespace, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#1-register-a-new-namespace), save the client id, client secret some where
+
 2. Generate a Service Account, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#2-generate-a-service-account)
+
 3. Run this bash script configuration for Application on OpenShift Sliver Cluster  
   **Basic configuration of a single service and route:**
     ```
@@ -53,7 +55,10 @@ This document introduces the steps to setup the [API Services Portal](https://ap
                   environment: prod
                   name: 264e6f
     ```
+Note: If you are running it on Windows, you can save this file as .sh and run it in the command line like this: bash my_file.sh
+
 4. Use gwa Commane line to publish the api, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
+
 5. To restrict access to public and ask user to apply for access
 - In API Services Portal, go to the namespace -> Products -> New Product
 - Create product given a humand readable name, and select the environment, for example select the test environment, click create
