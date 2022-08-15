@@ -1,8 +1,8 @@
 This document introduces the steps to setup the [API Services Portal](https://api-gov-bc-ca.test.api.gov.bc.ca/) to manage api access, and explains the required parameters, followed by the official documentation [API Provider User Journey](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/).
 
-1. Register a new namespace, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#1-register-a-new-namespace), save the client id, client secret somewhere
+1. Register a new namespace, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#1-register-a-new-namespace), save the client id, client secret some where
 2. Generate a Service Account, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#2-generate-a-service-account)
-3. Configuration for Application on penshift Sliver Cluster  
+3. Run this bash script configuration for Application on OpenShift Sliver Cluster  
   **Basic configuration of a single service and route:**
     ```
     export NS="my_namespace"  // the namespace name created in step 1
