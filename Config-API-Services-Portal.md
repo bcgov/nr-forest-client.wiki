@@ -31,6 +31,8 @@ This document introduces the steps to setup the [API Services Portal](https://ap
         path_handling: v0
     " > sample.yaml
     ```
+    **Note**: If you are running it on Windows, you can save this file as .sh and run it in the command line like this: bash my_file.sh
+
     This will generate a service configuration file  
     **Add the Network Policy to the Namespace:**
     ```
@@ -55,7 +57,6 @@ This document introduces the steps to setup the [API Services Portal](https://ap
                   environment: prod
                   name: 264e6f
     ```
-> Note: If you are running it on Windows, you can save this file as .sh and run it in the command line like this: bash my_file.sh
 
 4. Use gwa Command line to publish the api, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
 
