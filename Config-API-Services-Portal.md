@@ -1,0 +1,96 @@
+This document introduces the steps to setup the [API Services Portal](https://api-gov-bc-ca.test.api.gov.bc.ca/) to manage api access, and explains the required parameters, followed by the official documentation [API Provider User Journey](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/).
+
+1. Register a new namespace, same as [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#1-register-a-new-namespace), save the client id, client secret somewhere
+2. Generate a Service Account, same as [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#2-generate-a-service-account)
+3. Configuration for Application on penshift Sliver Cluster  
+  **Basic configuration of a single service and route:**
+    ```
+    export NS="my_namespace"  // the namespace name created in step 1
+    export NAME="my-service" // name how you want to call your api service, could be any
+    echo "
+    services:
+    - name: $NAME
+      host: <name>.<ocp-namespace>.svc  // name is the service name of your openshift deployment config which runs your api application, ocp-namespace is your namespace
+      tags: [ ns.$NS.<env> ] // add env to the tags if have different deployment for different environment
+      port: 80 // the port number of the service of your openshift deployment config which runs your api application
+      protocol: http // depends on your protocal in openshift
+      retries: 0
+      routes:
+      - name: $NAME-route
+        tags: [ ns.$NS.<env> ]
+        hosts:
+        - $NAME.api.gov.bc.ca  // this hosts name could be any
+        paths:
+        - /
+        methods:
+        - GET
+        strip_path: false
+        https_redirect_status_code: 426
+        path_handling: v0
+    " > sample.yaml
+    ```
+    This will generate a service configuration file  
+    **Add the Network Policy to the Namespace:**
+    ```
+    kind: NetworkPolicy
+    apiVersion: networking.k8s.io/v1
+    metadata:
+      name: allow-traffic-from-gateway-to-your-api
+    spec:
+      podSelector:
+        matchLabels:
+          app: nrfc-test      // use app or name or whatever to match your pod label
+          name: my-upstream-api  
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  environment: test
+                  name: 264e6f    // this is the name of the api service portal, to allow it access, we don't need to modify it
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  environment: prod
+                  name: 264e6f
+    ```
+4. Use gwa Commane line to publish the api, same as [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
+5. To restrict access to public and ask user to apply for access
+- In API Services Portal, go to the namespace -> Products -> New Product
+- Create product given a humand readable name, and select the environment, for example select the test environment, click create
+- Click the edit button on the line under the product name, and click edit for the "test Environment Configuration" -> select authorization "Kong API Key with ACL" -> checked "Approval Required" -> click "Apply Change"
+- A plugin template will be generated, add this plugin template to the sample.yaml file generated from previous steps, update the tags to match the tags in your sample.yaml file
+- Add the service you want to the "Active Service"
+6. Grant the namespace access, follow the instruction [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#7-grant-access-to-other-userss), add the "Access.Manage" permission to allow review of access request from users
+7. To publish an api service to the api directory, need two requirements. One is that the api application must connect to a dataset, the second is that need the approval from the ministry. Go to the api services portal, namespaces page, click the warning message on top of the page, will see the link to submit a ticket to request approval. Currently we need to publish the api service to the api directory in order to make it work as expected, the team is working on to see if could make the publish to api directory be optional
+8. To test how a real user will request an access in the preview mode, add a sample dataset to the api
+- Go to the [gwa-api Swagger Console](https://gwa-api-gov-bc-ca.test.api.gov.bc.ca/docs/)
+- Go to the put request `/namespace/{ns}/datasets`, try it out
+- Enter the ns name, which is the namespace you created in the api services portal
+- Update the request body, update the name, title, note to match your application, update the organization and organazationUnit to match your organazation, an example as below:
+  ```
+  {
+    "name": "forest client",
+    "license_title": "Open Government Licence - British Columbia",
+    "security_class": "PUBLIC",
+    "view_audience": "Public",
+    "download_audience": "Public",
+    "record_publish_date": "2017-09-05",
+    "notes": "Some notes about forest client",
+    "title": "Forest Client Api",
+    "tags": [
+      "tag1",
+      "tag2"
+    ],
+    "organization": "ministry-of-citizens-services",
+    "organizationUnit": "databc"
+  }
+  ```
+- Click "Execute", and this will add a sample dataset to allow a preview of the api
+- If want to delete the sample dataset, use the swagger again
+9. Go to the api services portal, namespaces page, click the "Preview in Directory" under "Products", this will be the preview of how normally real users will request access to your api
+- Click on the product 
+- Click "request access", enter the application name, and select the environment, click request access, and generate the secret. Save the secret somewhere. Note that this might not work in Safair, use chrome or firefox. Use the secret as the api key to call the api, so in the request header, put `header: {'X-API-KEY': ''}`
+10. To review the access request, go to the api services portal, namespaces page, consumers section. Will see the users and requests listed, and approve or reject from there. The namespace owner who has the "Access.Mange" permission will get email notification for any access request
+
+#### **Notes**:
+- Once have the api published through the api services portal, we don't need to route our application in openshift, so we only need the services, but don't need the webpage anymore
