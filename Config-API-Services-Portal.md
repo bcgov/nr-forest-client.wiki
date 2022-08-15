@@ -57,7 +57,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     ```
 > Note: If you are running it on Windows, you can save this file as .sh and run it in the command line like this: bash my_file.sh
 
-4. Use gwa Commane line to publish the api, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
+4. Use gwa Command line to publish the api, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
 
 5. To restrict access to public and ask user to apply for access
 - In API Services Portal, go to the namespace -> Products -> New Product
