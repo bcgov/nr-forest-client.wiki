@@ -65,7 +65,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 - In API Services Portal, go to the namespace -> Products -> New Product
 - Create product given a humand readable name, and select the environment, for example select the test environment, click create
 - Click the edit button on the line under the product name, and click edit for the "test Environment Configuration" -> select authorization "Kong API Key with ACL" -> checked "Approval Required" -> click "Apply Change"
-- A plugin template will be generated, add this plugin template to the sample.yaml file generated from previous steps, update the tags to match the tags in your sample.yaml file
+- A plugin template will be generated. Add this plugin template to the sample.yaml file generated from previous steps, update the tags to match the tags in your sample.yaml file
 - Add the service you want to the "Active Service"
 
 7. Grant the namespace access, follow the instruction [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#7-grant-access-to-other-userss), add the "Access.Manage" permission to allow review of access request from users
