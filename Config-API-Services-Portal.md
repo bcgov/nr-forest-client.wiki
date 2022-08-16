@@ -70,7 +70,12 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 
 7. Grant the namespace access, follow the instruction [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#7-grant-access-to-other-userss), add the "Access.Manage" permission to allow review of access request from users
 
-8. To publish an api service to the api directory, need two requirements. One is that the api application must connect to a dataset, the second is that need the approval from the ministry. Go to the api services portal, namespaces page, click the warning message on top of the page, will see the link to submit a ticket to request approval. Currently we need to publish the api service to the api directory in order to make it work as expected, the team is working on to see if could make the publish to api directory be optional
+8. To publish an api service to the api directory, need two requirements. One is that the api application must connect to a dataset, the second is that need the approval from the ministry. Go to the api services portal, namespaces page, click the warning message on top of the page, will see the link to submit a ticket to request approval. Currently we need to publish the api service to the api directory in order to make it work as expected, the team is working on to see if could make the publish to api directory be optional.
+
+To publish it, please run the following command:
+    ```
+    gwa pg sample.yaml
+    ```
 
 9. To test how a real user will request an access in the preview mode, add a sample dataset to the api
 - Go to the [gwa-api Swagger Console](https://gwa-api-gov-bc-ca.test.api.gov.bc.ca/docs/)
