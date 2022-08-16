@@ -1,4 +1,4 @@
-This document introduces the steps to setup the [API Services Portal](https://api-gov-bc-ca.test.api.gov.bc.ca/){:target="_blank" rel="noopener"} to manage api access, and explains the required parameters, followed by the official documentation [API Provider User Journey](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/).
+This document introduces the steps to setup the [API Services Portal](https://api-gov-bc-ca.test.api.gov.bc.ca/) to manage api access, and explains the required parameters, followed by the official documentation [API Provider User Journey](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/).
 
 1. Register a new namespace, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#1-register-a-new-namespace), save the client id, client secret some where
 
