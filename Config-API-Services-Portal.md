@@ -78,7 +78,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     ```
 
 9. To test how a real user will request an access in the preview mode, add a sample dataset to the api
-- Go to the [gwa-api Swagger Console](https://gwa-api-gov-bc-ca.test.api.gov.bc.ca/docs/)
+- Go to the [gwa-api Swagger Console](https://api-gov-bc-ca.test.api.gov.bc.ca/ds/api/v2/console/)
 - Go to the put request `/namespace/{ns}/datasets`, try it out
 - Enter the ns name, which is the namespace you created in the api services portal
 - Update the request body, update the name, title, note to match your application, update the organization and organizationUnit to match your organization, an example as below:
