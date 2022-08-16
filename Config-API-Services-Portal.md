@@ -81,7 +81,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 - Go to the [gwa-api Swagger Console](https://gwa-api-gov-bc-ca.test.api.gov.bc.ca/docs/)
 - Go to the put request `/namespace/{ns}/datasets`, try it out
 - Enter the ns name, which is the namespace you created in the api services portal
-- Update the request body, update the name, title, note to match your application, update the organization and organazationUnit to match your organization, an example as below:
+- Update the request body, update the name, title, note to match your application, update the organization and organizationUnit to match your organization, an example as below:
   ```
   {
     "name": "forest client",
@@ -105,7 +105,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 
 10. Go to the api services portal, namespaces page, click the "Preview in Directory" under "Products", this will be the preview of how normally real users will request access to your api
 - Click on the product 
-- Click "request access", enter the application name, and select the environment, click request access, and generate the secret. Save the secret somewhere. Note that this might not work in Safair, use chrome or firefox. Use the secret as the api key to call the api, so in the request header, put `header: {'X-API-KEY': ''}`
+- Click "request access", enter the application name, and select the environment, click request access, and generate the secret. Save the secret somewhere. Note that this might not work in Safari, so please use Chrome or Firefox instead. Use the secret as the api key to call the api, so in the request header, put `header: {'X-API-KEY': ''}`
 
 11. To review the access request, go to the api services portal, namespaces page, consumers section. Will see the users and requests listed, and approve or reject from there. The namespace owner who has the "Access.Mange" permission will get email notification for any access request
 
