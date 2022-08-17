@@ -87,8 +87,8 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     "security_class": "PUBLIC",
     "view_audience": "Public",
     "download_audience": "Public",
-    "record_publish_date": "2017-09-05",
-    "notes": "Some notes about forest client",
+    "record_publish_date": "2020-08-30",
+    "notes": "The Forest Client API provides users with client information from the CLIENT database.",
     "title": "Forest Client API",
     "tags": [
       "tag1",
