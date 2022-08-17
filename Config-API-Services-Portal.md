@@ -26,6 +26,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
         - /
         methods:
         - GET
+        - OPTIONS  // add this if want to avoid CORS problem
         strip_path: false
         https_redirect_status_code: 426
         path_handling: v0
