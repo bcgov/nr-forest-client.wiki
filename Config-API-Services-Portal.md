@@ -89,7 +89,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     "download_audience": "Public",
     "record_publish_date": "2017-09-05",
     "notes": "Some notes about forest client",
-    "title": "Forest Client Api",
+    "title": "Forest Client API",
     "tags": [
       "tag1",
       "tag2"
