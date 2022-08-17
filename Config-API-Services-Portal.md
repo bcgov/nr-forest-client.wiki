@@ -67,15 +67,12 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 - Click the edit button on the line under the product name, and click edit for the "test Environment Configuration" -> select authorization "Kong API Key with ACL" -> checked "Approval Required" -> click "Apply Change"
 - A plugin template will be generated. Add this plugin template to the sample.yaml file generated from previous steps, update the tags to match the tags in your sample.yaml file
 - Add the service you want to the "Active Service"
+![image](https://user-images.githubusercontent.com/23131735/185194422-19308bbb-b94c-46b6-9f86-8b90f61768f6.png)
 
 7. Grant the namespace access, follow the instruction [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#7-grant-access-to-other-userss), add the "Access.Manage" permission to allow review of access request from users
 
 8. To publish an api service to the api directory, need two requirements. One is that the api application must connect to a dataset, the second is that need the approval from the ministry. Go to the api services portal, namespaces page, click the warning message on top of the page, will see the link to submit a ticket to request approval. Currently we need to publish the api service to the api directory in order to make it work as expected, the team is working on to see if could make the publish to api directory be optional.
-
-    To publish it, please run the following command:
-    ```
-    gwa pg sample.yaml
-    ```
+![image](https://user-images.githubusercontent.com/23131735/185194264-f0a00515-388d-46b1-9f74-b93dc4e9d685.png)
 
 9. To test how a real user will request an access in the preview mode, add a sample dataset to the api
 - Go to the [gwa-api Swagger Console](https://api-gov-bc-ca.test.api.gov.bc.ca/ds/api/v2/console/)
@@ -104,6 +101,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 - If want to delete the sample dataset, use the swagger again
 
 10. Link dataset to the product. Go to the api services portal, namespaces page, click the "Products", find your product created at step 6 -> click the "Edit" on the same line as the product name -> for the "Link to BC Data Catalogue" section, paste the title of the dataset you created in last step, in our example it's "Forest Client Api" -> click "update". This will link your service to the dataset and ready for preview
+
 11. Go to the api services portal, namespaces page, click the "Preview in Directory" under "Products", this will be the preview of how normally real users will request access to your api
 - Click on the product 
 - Click "request access", enter the application name, and select the environment, click request access, and generate the secret. Save the secret somewhere. Note that this might not work in Safari, so please use Chrome or Firefox instead. Use the secret as the api key to call the api, so in the request header, put `headers: {'X-API-KEY': ''}`
