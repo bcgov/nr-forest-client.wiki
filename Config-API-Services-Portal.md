@@ -88,7 +88,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     "view_audience": "Public",
     "download_audience": "Public",
     "record_publish_date": "2020-08-30",
-    "notes": "The Forest Client API provides users with client information from the CLIENT database.",
+    "notes": "The Forest Client API provides users with client information from the CLIENT database.\n\n\nCLIENT is the Ministry of Forest and Range's name and address system.\n\n\nA Client is a legal entity that:\n\n-Qualifies to enter into a business relationship with the ministry\n\n-Applies to establish an account\n\n-Has been assessed a penalty under the Forest Act, or\n\n-Has an ongoing non-financial relationship with the ministry.",
     "title": "Forest Client API",
     "tags": [
       "tag1",
