@@ -110,3 +110,24 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 
 #### **Notes**:
 - Once have the api published through the api services portal, we don't need to route our application in openshift, so we only need the services, but don't need the webpage anymore
+- To enable CORS and avoid CORS issue, add the following to your service config yaml file 
+```
+plugins:
+  - name: cors
+    tags: [ns.$NS.<env>] 
+    config:
+      origins: ["*"]
+      methods: [GET, POST, PUT, DELETE, PATCH]
+      headers:
+        [
+          Connection,
+          Upgrade,
+          Cache-Control,
+          Access-Control-Allow-Headers,
+          Access-Control-Request-Headers,
+          X-API-KEY, // add this if you use an api key for access management
+          Keep-Alive,
+        ]
+      credentials: true
+      max_age: 3600
+```
