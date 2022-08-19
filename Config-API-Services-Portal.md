@@ -61,6 +61,14 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     ```
 
 5. Use gwa Command line to publish the api, follow the step [here](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
+    ```
+    // for test server use '-T', for prod server use '-P'
+    gwa init -T --api-version=2 --namespace=$NS \
+      --client-id=<YOUR SERVICE ACCOUNT ID> \
+      --client-secret=<YOUR SERVICE ACCOUNT SECRET>
+
+    gwa pg sample.yaml
+    ```
 
 6. To restrict access to public and ask user to apply for access
 - In API Services Portal, go to the namespace -> Products -> New Product
@@ -76,7 +84,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 ![image](https://user-images.githubusercontent.com/23131735/185194264-f0a00515-388d-46b1-9f74-b93dc4e9d685.png)
 
 9. To test how a real user will request an access in the preview mode, add a sample dataset to the api
-- Go to the [gwa-api Swagger Console](https://api-gov-bc-ca.test.api.gov.bc.ca/ds/api/v2/console/)
+- Go to the [gwa-api Swagger Console](https://api-gov-bc-ca.test.api.gov.bc.ca/ds/api/v2/console/), for prod api services portal, go to [here](https://api.gov.bc.ca/ds/api/v2/console/#/API%20Directory/put-dataset)
 - Go to the put request `/namespace/{ns}/datasets`, try it out
 - Enter the ns name, which is the namespace you created in the api services portal
 - Update the request body, update the name, title, note to match your application, update the organization and organizationUnit to match your organization, an example as below:
