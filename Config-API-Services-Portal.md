@@ -121,6 +121,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 - Once have the api published through the api services portal, we don't need to route our application in openshift, so we only need the services, but don't need the webpage anymore
 - Sometimes need to rerun the network policy after a certain amount of time, or see the time our error. Make sure the pod selector label matches the service label in the corresponding openshift namespace  
 - Even after deleting a namespace from the api services portal, can't use the same name again
+- For the swagger console, could get from the Portal (https://api.gov.bc.ca or https://api-gov-bc-ca.test.api.gov.bc.ca/) go to Help -> API Docs
 - To enable CORS and avoid CORS issue, add the following to your service config yaml file 
 ```
 plugins:
