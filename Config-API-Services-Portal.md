@@ -143,3 +143,17 @@ plugins:
       credentials: true
       max_age: 3600
 ```
+- When limit user access to our api, the api page will show "missing api key". If want to show the users the swagger console and the api options, for nestjs application with swagger, could add a route under the same service without any plugins, and move the origin plugins to the route want to protect. The root page will still be protect, so if click "try it out" in the swagger console, it will show the url to use, and protect the data by returning "missing api key"
+```
+- name: swagger-route
+  tags: [ns.$NS.<env>]
+  hosts:
+    - $NAME.api.gov.bc.ca
+  paths:
+    - /api
+  methods:
+     - GET
+  strip_path: false
+  https_redirect_status_code: 426
+  path_handling: v0
+```
