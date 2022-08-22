@@ -102,7 +102,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
       "tag1",
       "tag2"
     ],
-    "organization": "ministry-of-citizens-services",
+    "organization": "ministry-of-forests",
     "organizationUnit": "databc"
   }
   ```
