@@ -45,7 +45,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
     spec:
       podSelector:
         matchLabels:
-          app: nrfc-test      // use app or name or whatever to match your pod label
+          app: nrfc-api-test      // use app or name or whatever to match your pod label
           name: my-upstream-api  
       ingress:
         - from:
