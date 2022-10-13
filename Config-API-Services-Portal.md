@@ -36,7 +36,7 @@ This document introduces the steps to setup the [API Services Portal](https://ap
 
     This will generate a service configuration file.
 
-4. Add the Network Policy to the Namespace:
+4. Add the Network Policy to the openshift namespace:
     ```
     kind: NetworkPolicy
     apiVersion: networking.k8s.io/v1
