@@ -1,4 +1,4 @@
-Shall we please start some audit for the client tables? We would like to see which applications are doing **inserting** into client tables.
+Shall we please start some audit for the client tables? We would like to see which applications are doing **inserting** into client tables. We could start by one week period, but would like to keep auditing for about 3 month, to see which app other than client is doing inserting.
 
 Client tables need auditing:
 
