@@ -1,6 +1,6 @@
 Shall we please start some audit for the client tables? We would like to see which applications are doing **inserts** into those client tables. We could start by one-week period, but we would like to keep auditing for about 3 months to see which apps other than client is doing insertions.
 
-Client tables need auditing:
+Client tables that need auditing:
 
 BUSINESS_CONTACT_CODE  
 CLIENT_AUDIT_CODE  
