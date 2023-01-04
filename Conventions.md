@@ -1,6 +1,6 @@
-Naming Conventions:
+Naming Conventions:  
 
-Coding:
-Pull request:
-Github issues:
-Commit:
+Coding:  
+Pull request:  
+Github issues:  
+Commit:  
