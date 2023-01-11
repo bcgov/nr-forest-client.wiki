@@ -23,7 +23,8 @@
   ```
   fix/fe/[jira number]-[task], or fix/fe/[task]
   ```
+- Review process:
 
 ## **Contribution guideline**
 
-
+## **Version management**
