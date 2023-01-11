@@ -13,12 +13,15 @@
   - commit message
   - refs: #[github_issue]
   ```
-- Github issues: [Jira]: task name, and put jira link inside the issue description
-- Pull request: Merge #[github_issue]: task name
+- Github issues: 
+  - in the format of: `[jira number]: [task name]`
+  - and put jira link inside the issue description
+- Pull request: 
+  in the format of: `Merge #[github_issue]: [task name]`
 - Branch: 
-  for example:
+  for example:  
   ```
-  fix/fe/[jira]-[task], or fix/fe/[task]
+  fix/fe/[jira number]-[task], or fix/fe/[task]
   ```
 
 ## **Contribution guideline**
