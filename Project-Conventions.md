@@ -1,3 +1,5 @@
+[Confluence Page](https://apps.nrs.gov.bc.ca/int/confluence/display/FSADT1/Naming+Conventions%2C+Code+Reviews+and+Best+Practices)
+
 ## **Naming conventions**  
 
 - folders: everything in lowercase  
