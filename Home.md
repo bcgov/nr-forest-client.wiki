@@ -1,6 +1,6 @@
 Client is the official repository of client information. The ministry uses it to manage its business relationships with corporations and individuals. It enables staff to identify clients who do business with the ministry. A client is a legal entity or individual that qualifies to enter a business relationship with the ministry, applies to establish an account with the ministry or has been assessed a penalty under [the Forest Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00). 
 
-# **Forest ministry staff use it to:**
+### **Forest ministry staff use it to:**
 
 * Register new clients and create new Client numbers 
 * Create a new Forest Client number when companies amalgamate 
@@ -14,7 +14,7 @@ Client is the official repository of client information. The ministry uses it to
 * Note important information about a client 
 * See the business history of a client
 
-# **Client numbers are used to:** 
+### **Client numbers are used to:** 
 
 * Make sure clients are eligible to be awarded contracts and sales 
 * Check that there are no shareholders in a company that are already registrants 
@@ -26,7 +26,7 @@ Client is the official repository of client information. The ministry uses it to
 * Validate the number on Timber Farm Licences (TFLs) 
 * Make sure an entity or person who wants to be a BCTS registrant isn’t already one (Can only have one BCTS registration.) 
 
-# **Modernization Vision**
+### **Modernization Vision**
 
 Client will, 
 
