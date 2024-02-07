@@ -1,2 +1,4 @@
-<img width="440" alt="image" src="https://github.com/bcgov/nr-forest-client/assets/77364706/0245407b-6e8c-452f-87f7-d99f6ec4a564">
+
+![image](https://github.com/bcgov/nr-forest-client/assets/77364706/128341f1-e565-431d-bacc-d9f22474ddf8)
+
 
