@@ -1,0 +1,339 @@
+flowchart TD
+
+  %% ══════════════════════════════════════════════
+  %% APPLICATION ROOT
+  %% ══════════════════════════════════════════════
+  subgraph ROOT["Application Root"]
+    direction LR
+    AppVue[["App.vue"]]
+    MainConst["CoreConstants.ts\nfeatureFlags · backendUrl\nawsconfig · appVersion"]
+    Routes["routes.ts\n(navigation guard)"]
+    MainTs["main.ts\n(Amplify · plugins · directives)"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% PAGES — EXTERNAL USERS
+  %% ══════════════════════════════════════════════
+  subgraph EXT["Pages — External Users (bceidbusiness / bcsc)"]
+    direction TB
+    Landing(["LandingPage\n/landing — public"])
+    BCeIDForm(["FormBCeIDPage\n/new-client — bceidbusiness"])
+    BCSCForm(["FormBCSCPage\n/new-client-bcsc — bcsc"])
+    Confirmation(["FormSubmittedPage\n/form-submitted"])
+  end
+
+  %% ══════════════════════════════════════════════
+  %% PAGES — IDIR STAFF
+  %% ══════════════════════════════════════════════
+  subgraph IDIR["Pages — IDIR Staff"]
+    direction TB
+    StaffForm(["FormStaffPage\n/new-client-staff"])
+    StaffConfirm(["FormStaffConfirmationPage\n/client-created"])
+    StaffProc(["FormStaffProcessingPage\n/client-submitted/:id"])
+    Search(["SearchPage\n/search"])
+    ClientDetails(["ClientDetailsPage\n/clients/details/:id"])
+    SubList(["SubmissionListPage\n/submissions"])
+    SubReview(["SubmissionReviewPage\n/submissions/:id"])
+  end
+
+  %% ══════════════════════════════════════════════
+  %% PAGES — UTILITY / AUTH
+  %% ══════════════════════════════════════════════
+  subgraph UTIL["Pages — Utility / Auth"]
+    direction LR
+    LoadingPage(["UserLoadingPage\n/dashboard"])
+    LogoutPage(["LogoutPage\n/logout"])
+    ErrPage(["ErrorPage\n/error"])
+    NotFoundPage(["NotFoundPage\n/*"])
+    UnauthorizedPage(["UnauthorizedErrorPage\n/unauthorized"])
+  end
+
+  %% ══════════════════════════════════════════════
+  %% WIZARD STEPS — BCeID form
+  %% ══════════════════════════════════════════════
+  subgraph WIZ_B["Wizard Steps — BCeID form (4 steps)"]
+    direction LR
+    BIStep["Step 1\nBusinessInformationWizardStep"]
+    AddrStep["Step 2\nAddressWizardStep"]
+    ContStep["Step 3\nContactWizardStep"]
+    RevBStep["Step 4\nReviewWizardStep"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% WIZARD STEPS — Staff form
+  %% ══════════════════════════════════════════════
+  subgraph WIZ_S["Wizard Steps — Staff form (7 steps)"]
+    direction LR
+    IndStep["IndividualClient\nInformationStep"]
+    FNStep["FirstNationClient\nInformationStep"]
+    CombStep["CombinedClient\nInformationStep"]
+    BCRStep["BcRegisteredClient\nInformationStep"]
+    LocStep["LocationsWizardStep"]
+    ConStep["ContactsWizardStep"]
+    RevSStep["ReviewWizardStep"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% CLIENT DETAILS SUB-VIEWS
+  %% ══════════════════════════════════════════════
+  subgraph CLIENT_DET["Client Details — Sub-views"]
+    direction LR
+    SummaryView["SummaryView"]
+    LocationView["LocationView"]
+    ContactView["ContactView"]
+    HistoryView["HistoryView"]
+    LocRelView["LocationRelationshipsView"]
+    RelForm["ClientRelationshipForm"]
+    RelRow["ClientRelationshipRow"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% GROUPING COMPONENTS
+  %% ══════════════════════════════════════════════
+  subgraph GRP["Components — Grouping (auto-registered globally)"]
+    direction LR
+    AddressGrp["AddressGroupComponent"]
+    ContactGrp["ContactGroupComponent"]
+    StaffConGrp["StaffContactGroupComponent"]
+    StaffLocGrp["StaffLocationGroupComponent"]
+    StaffDetGrp["StaffDetailsLocationGroupComponent"]
+    ErrNotif["ErrorNotificationGroupingComponent"]
+    FuzzyNotif["FuzzyMatchNotificationGroupingComponent"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% LAYOUT COMPONENTS
+  %% ══════════════════════════════════════════════
+  subgraph LAYOUT["Components — Layout (auto-registered globally)"]
+    direction LR
+    DataFetcher[["DataFetcher.vue\n(renderless fetch wrapper)"]]
+    LoadingOverlay["LoadingOverlayComponent"]
+    MainHeader["MainHeaderComponent"]
+    UserProfile["UserProfileComponent"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% FORM INPUT COMPONENTS
+  %% ══════════════════════════════════════════════
+  subgraph INPUTS["Components — Form Inputs (auto-registered globally, used in wizard steps and grouping components)"]
+    direction LR
+    TxtIn["TextInputComponent"]
+    TxtArea["TextareaInputComponent"]
+    AutoComp["AutoCompleteInputComponent\n↳ wraps DataFetcher"]
+    CmbBox["ComboBoxInputComponent\n↳ wraps DataFetcher"]
+    Dropdown["DropdownInputComponent"]
+    MultiSel["MultiselectInputComponent"]
+    RadioIn["RadioInputComponent"]
+    DateIn["DateInputComponent"]
+    Toggle["ToggleComponent"]
+    ReadOnly["ReadOnlyComponent"]
+    Checkbox["SimpleCheckboxInputComponent"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% COMPOSABLES
+  %% ══════════════════════════════════════════════
+  subgraph COMP["Composables"]
+    direction TB
+    useFetch["useFetch / useFetchTo\nusePost / useJsonPatch\nuseFetch.ts"]
+    useFocus["useFocus.ts"]
+    useScreen["useScreenSize.ts\nisSmallScreen · isTouchScreen"]
+    useSvg["useSvg.ts"]
+    useElemVis["useElementVisibility.ts"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% SERVICES
+  %% ══════════════════════════════════════════════
+  subgraph SVC["Services"]
+    direction TB
+    FCS["ForestClientService.ts\ntoTitleCase · toSentenceCase · convertFieldNameToSentence\nhighlightMatch · getTagColorByClientStatus · searchResultToText\nbuildProviderAuthority · formatLocation · formatAddress\nbuildRelatedClientIndex · createRemovePatch\ngetObfuscatedEmailLink · goodStanding"]
+    DataConv["DataConverters.ts\nretrieveClientType · retrieveLegalTypeDesc"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% VALIDATORS
+  %% ══════════════════════════════════════════════
+  subgraph VAL["Validators"]
+    direction TB
+    GlobVal["GlobalValidators.ts\nisNotEmpty · isEmail · isPhoneNumber · isPostalCode\nisDate · isAscii · isNameCharacters\nvalidate · runValidation · optional · isNullOrUndefinedOrBlank"]
+    BCeIDVal["BCeIDFormValidations.ts\naddValidation()"]
+    StaffVal["StaffFormValidations.ts\ngetValidations()"]
+    RevVal["SubmissionReviewValidations.ts\ngetValidations()"]
+    SubVal["SubmissionValidators.ts\nsubmissionValidation · resetSubmissionValidators"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% HELPERS
+  %% ══════════════════════════════════════════════
+  subgraph HELP["Helpers"]
+    direction TB
+    Session["ForestClientUserSession.ts\nlogIn · logOut · isLoggedIn\nloadUser · loadAuthorities\n→ injected as app.$session global property"]
+    CustDir["CustomDirectives.ts\nv-masked · v-shadow\n→ registered via directivesMap.ts"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% DTOS
+  %% ══════════════════════════════════════════════
+  subgraph DTO["DTOs (type-only, no runtime dependencies)"]
+    direction LR
+    CmnDTO["CommonTypesDto.ts\nCodeDescrType · ValidationMessageType · FuzzyMatchResult\nClientDetails · ClientSearchResult · UserRole\nModalNotification · SubmissionDetails · ProgressNotification"]
+    AppDTO["ApplyClientNumberDto.ts\nAddress · Contact · FormDataDto\nnewFormDataDto() · emptyContact() · defaultLocation"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% EXTERNAL SYSTEMS
+  %% ══════════════════════════════════════════════
+  subgraph EXT_SYS["External Systems"]
+    direction LR
+    Cognito["AWS Cognito\nPKCE OAuth 2.0"]
+    Backend["NR Forest Client\nBackend REST API"]
+  end
+
+  %% ══════════════════════════════════════════════
+  %% ROUTER NAVIGATION  (solid arrows)
+  %% ══════════════════════════════════════════════
+  Landing -- "idir redirect" --> Search
+  Landing -- "bceidbusiness redirect" --> BCeIDForm
+  Landing -- "bcsc redirect" --> BCSCForm
+  LoadingPage -- "idir redirect" --> Search
+  LoadingPage -- "bceidbusiness redirect" --> BCeIDForm
+  LoadingPage -- "bcsc redirect" --> BCSCForm
+  BCeIDForm -- "submit success" --> Confirmation
+  BCSCForm -- "submit success" --> Confirmation
+  StaffForm -- "client created" --> StaffConfirm
+  StaffForm -- "needs review" --> StaffProc
+  Search -- "select result" --> ClientDetails
+  SubList -- "open review" --> SubReview
+
+  %% ══════════════════════════════════════════════
+  %% ROOT WIRING
+  %% ══════════════════════════════════════════════
+  MainTs -.-> AppVue
+  MainTs -.-> Routes
+  MainTs -.-> MainConst
+  AppVue -.-> LoadingOverlay & MainHeader
+  MainHeader -.-> UserProfile
+
+  %% ══════════════════════════════════════════════
+  %% WIZARD STEP COMPOSITION
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> BIStep & AddrStep & ContStep & RevBStep
+  StaffForm -.-> IndStep & FNStep & CombStep & BCRStep & LocStep & ConStep & RevSStep
+
+  %% ══════════════════════════════════════════════
+  %% CLIENT DETAILS SUB-VIEW COMPOSITION
+  %% ══════════════════════════════════════════════
+  ClientDetails -.-> SummaryView & LocationView & ContactView & HistoryView & LocRelView & RelForm & RelRow
+  Search -.-> AdvSearch
+
+  AdvSearch["AdvancedSearch\n(search/AdvancedSearch.vue)"]
+
+  %% ══════════════════════════════════════════════
+  %% GROUPING COMPONENT USAGE
+  %% ══════════════════════════════════════════════
+  AddrStep -.-> AddressGrp
+  ContStep -.-> ContactGrp
+  BCSCForm -.-> ContactGrp & ErrNotif
+  BCeIDForm -.-> ErrNotif
+  StaffForm -.-> ErrNotif
+  LocStep -.-> StaffLocGrp & FuzzyNotif
+  ConStep -.-> StaffConGrp & FuzzyNotif
+  LocationView -.-> StaffLocGrp & StaffDetGrp
+  ContactView -.-> StaffConGrp
+
+  %% ══════════════════════════════════════════════
+  %% DATARETCHER WIRING
+  %% ══════════════════════════════════════════════
+  AutoComp -.-> DataFetcher
+  CmbBox -.-> DataFetcher
+  DataFetcher -.-> useFetch
+
+  %% ══════════════════════════════════════════════
+  %% COMPOSABLE USAGE
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> useFetch & useFocus & useScreen
+  BCSCForm -.-> useFetch & useFocus & useScreen
+  StaffForm -.-> useFetch & useFocus & useScreen
+  Search -.-> useFetch
+  ClientDetails -.-> useFetch & useFocus & useSvg
+  SubReview -.-> useFetch & useFocus
+  SubList -.-> useFetch & useSvg
+  useFetch -.-> Session
+
+  %% ══════════════════════════════════════════════
+  %% SERVICE USAGE
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> FCS
+  BCSCForm -.-> FCS
+  StaffForm -.-> FCS
+  Search -.-> FCS
+  ClientDetails -.-> FCS
+  SubReview -.-> FCS
+  SubList -.-> FCS
+  FCS -.-> DataConv
+
+  %% ══════════════════════════════════════════════
+  %% VALIDATOR USAGE
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> BCeIDVal & GlobVal
+  BCSCForm -.-> SubVal & GlobVal
+  StaffForm -.-> StaffVal & SubVal & GlobVal
+  SubReview -.-> RevVal
+  Search -.-> GlobVal
+  BCeIDVal -.-> GlobVal
+  StaffVal -.-> GlobVal
+  RevVal -.-> GlobVal
+
+  %% ══════════════════════════════════════════════
+  %% SESSION / AUTH USAGE
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> Session
+  BCSCForm -.-> Session
+  StaffForm -.-> Session
+  Search -.-> Session
+  ClientDetails -.-> Session
+  SubReview -.-> Session
+  SubList -.-> Session
+  Session -- "PKCE login · logout · refresh" --> Cognito
+
+  %% ══════════════════════════════════════════════
+  %% DTO USAGE
+  %% ══════════════════════════════════════════════
+  BCeIDForm -.-> AppDTO & CmnDTO
+  BCSCForm -.-> AppDTO & CmnDTO
+  StaffForm -.-> AppDTO & CmnDTO
+  Search -.-> CmnDTO
+  ClientDetails -.-> AppDTO & CmnDTO
+  SubReview -.-> CmnDTO
+  SubList -.-> CmnDTO
+
+  %% ══════════════════════════════════════════════
+  %% EXTERNAL API
+  %% ══════════════════════════════════════════════
+  useFetch -- "REST + Bearer JWT" --> Backend
+
+  %% ══════════════════════════════════════════════
+  %% COLOUR CODING
+  %% ══════════════════════════════════════════════
+  classDef page       fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a,font-weight:bold
+  classDef wizard     fill:#dcfce7,stroke:#22c55e,color:#14532d
+  classDef component  fill:#fef9c3,stroke:#eab308,color:#713f12
+  classDef composable fill:#f3e8ff,stroke:#a855f7,color:#3b0764
+  classDef service    fill:#ffedd5,stroke:#f97316,color:#7c2d12
+  classDef validator  fill:#fce7f3,stroke:#ec4899,color:#831843
+  classDef helper     fill:#ecfdf5,stroke:#10b981,color:#064e3b
+  classDef dto        fill:#f1f5f9,stroke:#64748b,color:#1e293b
+  classDef external   fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+  classDef root       fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b
+
+  class Landing,BCeIDForm,BCSCForm,Confirmation,StaffForm,StaffConfirm,StaffProc,Search,ClientDetails,SubList,SubReview,LoadingPage,LogoutPage,ErrPage,NotFoundPage,UnauthorizedPage page
+  class BIStep,AddrStep,ContStep,RevBStep,IndStep,FNStep,CombStep,BCRStep,LocStep,ConStep,RevSStep wizard
+  class AddressGrp,ContactGrp,StaffConGrp,StaffLocGrp,StaffDetGrp,ErrNotif,FuzzyNotif,DataFetcher,LoadingOverlay,MainHeader,UserProfile,TxtIn,TxtArea,AutoComp,CmbBox,Dropdown,MultiSel,RadioIn,DateIn,Toggle,ReadOnly,Checkbox,SummaryView,LocationView,ContactView,HistoryView,LocRelView,RelForm,RelRow,AdvSearch component
+  class useFetch,useFocus,useScreen,useSvg,useElemVis composable
+  class FCS,DataConv service
+  class GlobVal,BCeIDVal,StaffVal,RevVal,SubVal validator
+  class Session,CustDir helper
+  class CmnDTO,AppDTO dto
+  class Cognito,Backend external
+  class AppVue,MainConst,Routes,MainTs root
