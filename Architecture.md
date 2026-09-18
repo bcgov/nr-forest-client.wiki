@@ -1,49 +1,123 @@
-![Architecture Diagram](https://github.com/bcgov/nr-forest-client/assets/7342839/fa8edd13-2c75-4601-869d-f009d9642c65)
+# Architecture Overview
 
+This document describes the high-level architecture, component topology, communication protocols, and security model of the **Forest Client Management System (FCMS)**.
 
-The above diagram represents how our application interacts with all possible agents.
+---
 
-Here is a small summary of it:
+## System Context Diagram
 
-## Forest Client
+```mermaid
+flowchart TD
+    subgraph Users["User Layer"]
+        Ext["External User\n(BCeID / BC Services Card)"]
+        Staff["Ministry Staff\n(IDIR)"]
+    end
 
-The forest client will expose a front-end application that our users can use. We currently have two types of users, **internal user** and **external user**.
+    subgraph Security["Identity & Access Management"]
+        FAM["BC Gov FAM / Keycloak\n+ AWS Cognito SSO"]
+    end
 
-All users will access the application through an exposed route from the OpenShift platform, that routes it to our frontend application. Both kinds of users will require authentication; for that, we use FAM to manage authentication through various methods. Once authenticated the user will be routed to its own screen where it can interact with the application.
+    subgraph IngressLayer["Ingress & Routing"]
+        Route["OpenShift Route / Ingress Controller"]
+    end
 
-The frontend application is built using `Vue 3` with `Typescript` and managed using `Vite`. The application is tested using `vue test utils`, `vitest` and `cypress`.
+    subgraph FrontendTier["Frontend Tier (SPA)"]
+        FE["Vue 3 Single Page Application\nTypeScript + Vite + Carbon Design"]
+    end
 
-To interact with the data, the frontend application communicates through a set of REST APIs with the backend service. This backend application is built using Java 17 and Spring Boot 3 and is deployed as a native image made using GraalVM.
+    subgraph BackendTier["Backend Services Tier"]
+        BE["Main Backend API\nSpring Boot 4 WebFlux / Java 17\nGraalVM Native Image"]
+        PROC["Background Processor\nSpring Integration Engine\nChannels #1 - #10"]
+        LEGACY["Legacy Connector API\nSpring Boot 4 WebFlux / Java 21\nOracle DB Adapter"]
+    end
 
-The frontend-facing backend has access to the new Postgres database, and in order to be able to access legacy data, it will communicate through some REST APIs with another backend service that has access to the legacy Oracle database.
+    subgraph DataTier["Data Tier"]
+        PG[("PostgreSQL\nPrimary Modern DB\n(Flyway Migrated)")]
+        ORACLE[("Oracle Database\nLegacy Enterprise DB\n(THE Schema)")]
+    end
 
-The backend application also consumes data from other external APIs, such as BC Registry for Company-related information, Canada Post for address resolution, FAM for authentication and CHES (Common Hosted Email Service) for email exchange.
+    subgraph ExternalServices["External Integration Services"]
+        BCREG["BC Registry API\n(Corporate Entity Validation)"]
+        CPOST["Canada Post AddressComplete\n(Address Resolution)"]
+        CHES["CHES Service\n(Common Hosted Email Service)"]
+    end
 
-Once a submission is created and saved on Postgres, another process will kick in to validate some of the data against the legacy database and will move the submission to its next phase. Once done, it will ping back the backend application to notify users of the changes made to the submission
+    Ext -->|HTTPS| Route
+    Staff -->|HTTPS| Route
+    Route --> FE
 
-### Forest Client Processor
+    FE -->|SSO Login Flow| FAM
+    FE -->|REST API with Bearer JWT| BE
 
-This service is responsible for automatically processing submissions by checking data against the legacy database and making sure the new submission is not duplicated. It is also responsible for post-processing approvals and rejections, persisting data into the legacy database and sending emails (the email triggering happens on the backend service).
+    BE -->|Query / Persist Submissions| PG
+    BE -->|Proxy Legacy Reads| LEGACY
+    BE -->|Verify Business Number| BCREG
+    BE -->|Address Lookup| CPOST
+    BE -->|Send Email Requests| CHES
 
-To have better flow control and reduce the coupling between parts, we used spring integration to create a queue-like structure and dispatch events that will be consumed by listeners, allowing us to focus on the code itself without worrying about tight coupling between classes.
+    LEGACY -->|Query / Update| ORACLE
 
-The communication happens through a set of channels that emulate the queue behaviour and are described below by numbers. Keep in mind that even though each flow has a unique number, the actual channel can be shared by multiple processes, such as `#5`, `#9` and `#8` that point to the email triggering process and are described individually but are the same channel.
+    PROC -->|Poll Pending Submissions (#1)| PG
+    PROC -->|Check Legacy Duplicates (#2)| LEGACY
+    PROC -->|Auto-Approve (#4)| PG
+    PROC -->|Persist Approved Submissions (#10)| LEGACY
+    PROC -->|Trigger Notification (#5, #8, #9)| BE
+```
 
-![Processor workflow](https://github.com/bcgov/nr-forest-client/assets/7342839/8c2c9187-8dfc-4adf-a500-a7a93f1bc4f7)
+---
 
-#### Input for newly created submissions
+## Architecture Components
 
-When a submission is created, it will have a status code of `Submission Pending Processing`, and it will be picked up by the processor for inspection. It will be sent on channel `#1` where it will be loaded to extract the details of the submission for processing. After loading, it will then be dispatched through channel `#2`, where the processor will take hold of it and do the validations and verifications required for automatic approvals. In case of any pending scenarios, the submission will be marked for manual review and sent through channel `#3` and if no pending review is required, it will go through channel `#4` for auto-approval, and, once there, it will end up on the same flow as post review submissions described below through channel `#7`. For submissions marked for review, it will then move through channel `#5` for email triggering for admin users.
+### 1. Ingress & Security
+All traffic enters through the OpenShift Ingress Router over TLS 1.3. User authentication is managed through **Forest Access Management (FAM)**, which bridges BC Gov IDIR, BCeID Business, and BC Services Card into standard OpenID Connect (OIDC) JWT tokens issued via AWS Cognito.
 
-#### Input for reviewed submissions
+- **External BCeID Business**: Authenticates corporate applicants and resolves business metadata.
+- **External BC Services Card (BCSC)**: Authenticates individual applicants with verified identity attributes.
+- **Internal IDIR**: Authenticates ministry staff. Role-based access control (RBAC) grants capabilities based on roles:
+  - `CLIENT_VIEWER`: Read-only access to client search, summary views, and history.
+  - `CLIENT_EDITOR`: Ability to register clients, add locations, and manage contacts.
+  - `CLIENT_SUSPEND`: Authority to change client active/suspended lifecycle statuses.
+  - `CLIENT_ADMIN`: Full administrative privileges, including manual submission review and adjudication.
 
-After a submission is reviewed, it will be picked up by this process and loaded for post-processing. It will be sent through channel `#6` for match loading, where it will be evaluated and sent to the correct channel. For approved submissions, it will move to channel `#10` where it will be persisted into the legacy database and after it will be dispatched through channel `#9` to trigger an email for the end user. For rejected submissions, its destination is also the email triggering process through channel `#8`.
+### 2. Frontend Application (`frontend/`)
+The frontend is a Vue 3 Single Page Application written in TypeScript and built with Vite.
+- **Component Architecture**: Built using the Composition API (`<script setup lang="ts">`) and IBM's Carbon Design System (`@carbon/web-components`).
+- **Navigation Guarding**: Vue Router controls access based on token claims and provider types.
+- **Offline / Stubs Mode**: Developers can run completely disconnected from the Java backend using an embedded WireMock stub server (`npm run preview` / `npm run stub`).
+- Read more: [Frontend Architecture Overview](Frontend-Architecture-Overview) and [Frontend Structure](Frontend-Structure).
 
+### 3. Main Backend API (`backend/`)
+The primary backend service provides high-performance, non-blocking REST APIs supporting frontend operations.
+- **Framework**: Spring Boot 4 WebFlux built on Project Reactor.
+- **Compilation**: Compiled as a native executable using GraalVM for minimal memory footprint and instantaneous startup.
+- **Persistence**: Reactive database access via R2DBC directly into the PostgreSQL database.
+- **Integrations**: WebClient connectors for BC Registry, Canada Post AddressComplete, CHES, and FAM.
+- Read more: [Backend Architecture Overview](Backend-Architecture-Overview) and [Backend Structure](Backend-Structure).
 
-### Legacy Application
+### 4. Background Processor Service (`processor/`)
+The processor service is an autonomous background engine that automates submission validation, duplicate detection, and post-review synchronization.
+- **Messaging Architecture**: Employs **Spring Integration** message channels to implement an event-driven, queue-like pipeline without requiring heavyweight message broker infrastructure.
+- **Submission Channels (#1 – #10)**:
+  - `#1 Submission Loader`: Polls newly created submissions with status `Submission Pending Processing`.
+  - `#2 Validation & Duplicate Matching`: Cross-checks company names, addresses, contacts, and legal types against the legacy Oracle database to identify potential duplicates.
+  - `#3 Review Routing`: If potential conflicts or ambiguous matches exist, routes the submission to manual staff review.
+  - `#4 Auto-Approval`: If verification succeeds with 100% confidence, auto-approves the submission.
+  - `#5 Staff Notification`: Dispatches notification requests to the backend for administrative alert emails.
+  - `#6 Match Loader`: Picks up staff-reviewed submissions (approved or rejected).
+  - `#7 Post-Review Routing`: Transitions the submission to persistence or rejection handling.
+  - `#8 Rejection Notification`: Triggers notification email informing the applicant of rejection rationale.
+  - `#9 Approval Notification`: Triggers confirmation email with the newly issued client number.
+  - `#10 Legacy Persistence`: Commits approved client records, locations, and contacts into the Oracle `THE` schema.
+- Read more: [Processor Architecture Overview](Processor-Architecture-Overview).
 
-TBD
+### 5. Legacy Connector Service (`legacy/`)
+The legacy connector isolates direct Oracle database interactions into a dedicated microservice.
+- **Framework**: Spring Boot 4 / Java 21 WebFlux service.
+- **Database**: Connects to the ministry's Oracle Database housing the historic `THE` schema (forest tenures, timber marks, client tables).
+- **Purpose**: Provides clean, modern REST and reactive APIs for querying legacy client records and executing transactional inserts upon submission approval.
+- Read more: [Legacy Architecture Overview](Legacy-Architecture-Overview).
 
-### Main Backend Application
-
-TBD
+### 6. Data Tier
+- **PostgreSQL**: Primary data store for modern application state, user submissions, application drafts, and audit logs. Schema is version-controlled with Flyway.
+- **Oracle Database**: Authoritative legacy repository of forest tenures and client accounts (`THE` schema).
+- Read more: [Data Model](Data-Model).
