@@ -53,7 +53,7 @@ If you are developing UI components, refining forms, or working on styling witho
 ```bash
 cd frontend
 
-# Launches Vite in preview mode along with the WireMock mock backend
+# Starts both the WireMock stubs and the Vite development server
 npm run preview
 
 # Or run the WireMock stub server independently in a dedicated terminal
@@ -96,4 +96,4 @@ To ensure consistency with team styling standards:
 | `npm run coverage` | `test:unit + component + e2e` | Executes unit, component, and E2E tests with merged coverage. |
 | `npm run build` | `vue-tsc && vite build` | Type-checks and bundles the production asset distribution into `dist/`. |
 | `npm run stub` | `wiremock --port 8080 ...` | Starts the local WireMock backend API mock server. |
-| `npm run preview` | `start-server-and-test ...` | Starts WireMock stubs and runs Vite in preview mode. |
+| `npm run preview` | `start-server-and-test ...` | Starts WireMock stubs and the Vite development server. |

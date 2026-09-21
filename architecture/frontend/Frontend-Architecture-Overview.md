@@ -23,13 +23,13 @@ a modern, accessible web interface backed by a Spring Boot REST API.
 | Layer | Framework | Version | Purpose |
 |---|---|---|---|
 | UI Framework | Vue | 3.5.x | Reactive component model, Composition API |
-| Language | TypeScript | ~5.9.0 | Static typing across all source files |
-| Build Tool | Vite | 5.4.x | Dev server, bundling, plugin ecosystem |
-| Router | Vue Router | 5.0.x | Client-side SPA routing with navigation guards |
+| Language | TypeScript | ~6.0.0 | Static typing across all source files |
+| Build Tool | Vite | 8.3.x | Dev server, bundling, plugin ecosystem |
+| Router | Vue Router | 5.3.x | Client-side SPA routing with navigation guards |
 | Authentication | AWS Amplify + Cognito | 6.x | Federated SSO via IDIR, BCeIDBusiness, BCSC |
-| HTTP Client | Axios (via composables) | 1.15.x | REST API calls with auth headers |
+| HTTP Client | Axios (via composables) | 1.20.x | REST API calls with auth headers |
 | UI Components | Carbon Design System | `@carbon/web-components` 2.x | Accessible, consistent BC Gov styling |
-| Utilities | VueUse | 14.x | Composable utilities (`useEventBus`, `useLocalStorage`, media queries) |
+| Utilities | VueUse | 15.x | Composable utilities (`useEventBus`, `useLocalStorage`, media queries) |
 | HTML Sanitisation | vue-dompurify-html | 5.x | Safe rendering of server-provided HTML |
 | Input Masking | vue-the-mask | 0.11.x | Phone, postal code, and custom input masks |
 | Date Utilities | date-fns | 4.x | Date parsing, formatting, and validation |

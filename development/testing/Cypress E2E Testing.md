@@ -79,9 +79,11 @@ Navigate to `cypress/`:
 cd cypress
 npm install
 
-# Interactive Cypress GUI (choose browser and click scenario to debug)
-npm run cy:open -- --config baseUrl=http://localhost:3000
+# Run against local dev server (http://127.0.0.1:3000)
+npm run cy:open:local    # Interactive Cypress GUI (headed)
+npm run cy:run:local     # Headless test run
 
-# Headless CI Execution
+# Or provide a custom baseUrl
+npm run cy:open -- --config baseUrl=http://localhost:3000
 npm run cy:run -- --config baseUrl=http://localhost:3000
 ```

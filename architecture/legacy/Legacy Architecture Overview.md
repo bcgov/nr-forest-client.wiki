@@ -18,7 +18,7 @@ For decades, client records, tenure allocations, and forest health marks have be
 
 - **Framework**: Spring Boot 4 WebFlux
 - **Runtime**: Java 21 LTS
-- **Database Driver**: Oracle JDBC Driver 23.x (with Universal Connection Pool - UCP)
+- **Database Driver**: Oracle R2DBC Driver 23.x (reactive non-blocking database access)
 - **Mapping**: MapStruct 1.6.x for high-efficiency, zero-reflection object mapping
 - **Migrations**: Flyway migration scripts in `legacy/src/test/resources/db/migration` for reproducible test/local schemas
 

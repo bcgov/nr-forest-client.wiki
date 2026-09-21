@@ -6,7 +6,7 @@ This guide details how to configure, run, and debug the Java backend services (`
 
 ## Prerequisites
 
-- **Java Development Kit (JDK)**: JDK 17 LTS (required for `backend` and `processor`) or JDK 21 LTS (for `legacy`). [Eclipse Temurin](https://adoptium.net/) is recommended.
+- **Java Development Kit (JDK)**: JDK 17, 21, or 25 (Adoptium / Eclipse Temurin or GraalVM recommended). Baseline compatibility targets Java 17 for `backend` and `processor` and Java 21 for `legacy`, with CI tests and native image builds executing on JDK 25.
 - **Apache Maven**: Version 3.9+ installed and added to your `PATH`.
 - **Running Databases**: Ensure PostgreSQL and Oracle services are started via `docker compose up -d database legacydb legacyflyway`.
 
@@ -113,7 +113,7 @@ Run the desired service with your active profile:
 cd backend
 mvn spring-boot:run -Dspring-boot.run.profiles=dev-<yourname>
 
-# 2. Legacy Oracle Connector (port 8081 / configured port)
+# 2. Legacy Oracle Connector (port 9000)
 cd legacy
 mvn spring-boot:run -Dspring-boot.run.profiles=dev-<yourname>
 
