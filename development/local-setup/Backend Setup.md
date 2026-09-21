@@ -14,21 +14,19 @@ This guide details how to configure, run, and debug the Java backend services (`
 
 ## Developer Profiles (`dev-<name>`)
 
-Each developer maintains an isolated configuration profile so local settings and credentials are never checked into Git.
+Each developer maintains an isolated configuration profile so local settings and credentials are never checked into Git. Create an `application-dev-<yourname>.yml` (e.g., `application-dev-jsmith.yml`) in the `config/` directory of each service.
 
-1. Navigate to the service configuration directory:
-   - `backend/config/`
-   - `legacy/config/`
-   - `processor/config/`
+> [!NOTE]
+> The examples below use the safe local container defaults defined in `docker-compose.yml` (`postgres/default` and `THE/default`). Never commit production credentials, secret tokens, or private network hosts to Git configuration files.
 
-2. Create a YAML configuration file named `application-dev-<yourname>.yml` (e.g., `application-dev-jsmith.yml`):
+### 1. Main Backend API (`backend/config/application-dev-<yourname>.yml`)
 
 ```yml
 ca:
   bc:
     gov:
       nrs:
-        # PostgreSQL Connection Details
+        # PostgreSQL Connection Details (local container)
         postgres:
           database: ${POSTGRESQL_DATABASE:postgres}
           host: ${POSTGRESQL_HOST:localhost}:5432
@@ -38,6 +36,10 @@ ca:
         # Frontend URL for CORS
         frontend:
           url: ${FRONTEND_URL:http://localhost:3000}
+
+        # Legacy Oracle service endpoint
+        legacy:
+          url: http://localhost:9000
 
         # CHES (Common Hosted Email Service) Mock / Stub URL
         ches:
@@ -52,6 +54,52 @@ ca:
           uri: https://bcregistry-sandbox.apigee.net
           apiKey: dev-key
           accountId: account dev-account
+```
+
+### 2. Legacy Oracle Service (`legacy/config/application-dev-<yourname>.yml`)
+
+```yml
+# Override TCPS/SSL with standard TCP R2DBC URL to connect to local container
+spring:
+  r2dbc:
+    url: r2dbc:oracle://${ca.bc.gov.nrs.oracle.host}:${ca.bc.gov.nrs.oracle.port}/${ca.bc.gov.nrs.oracle.service}
+
+ca:
+  bc:
+    gov:
+      nrs:
+        # Oracle Connection Details (local container legacydb)
+        oracle:
+          host: localhost
+          port: 1521
+          service: FREEPDB1
+          database: FREEPDB1
+          schema: THE
+          username: THE
+          password: default
+```
+
+### 3. Background Processor (`processor/config/application-dev-<yourname>.yml`)
+
+```yml
+ca:
+  bc:
+    gov:
+      nrs:
+        # PostgreSQL Connection Details (local container)
+        postgres:
+          database: ${POSTGRESQL_DATABASE:postgres}
+          host: ${POSTGRESQL_HOST:localhost}:5432
+          username: ${POSTGRESQL_USER:postgres}
+          password: ${POSTGRESQL_PASSWORD:default}
+
+        # Main Backend API endpoint
+        backend:
+          uri: http://localhost:8080/api
+
+        # Legacy Oracle service endpoint
+        legacy:
+          uri: http://localhost:9000/api
 ```
 
 ---
