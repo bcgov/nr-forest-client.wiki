@@ -21,14 +21,11 @@ Execute commands from the `frontend/` directory:
 ```bash
 cd frontend
 
-# Run all unit and component tests once
-npm test
-
-# Run tests in interactive watch mode (reruns on file save)
+# Run all unit tests (with Vitest coverage)
 npm run test:unit
 
-# Generate Vitest coverage report
-npm run test:coverage
+# Run full test suite (unit, component, and e2e with merged coverage)
+npm run coverage
 ```
 
 ---
