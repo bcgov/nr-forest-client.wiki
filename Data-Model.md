@@ -1,6 +1,6 @@
 # Data Model & Database Architecture
 
-This document describes the database design, schemas, versioning strategy, and entity-relationship models for the **Forest Client Management System (FCMS)**.
+This document describes the database design, schemas, versioning strategy, and entity-relationship models for the **Forests Client Management System**.
 
 ---
 

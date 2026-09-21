@@ -1,6 +1,6 @@
 # Architecture Index
 
-Central index for Forest Client Management System (FCMS) architectural documentation and design specifications.
+Central index for Forests Client Management System architectural documentation and design specifications.
 
 ## Architecture Documents
 

@@ -1,6 +1,6 @@
 # Development Index
 
-Central index for Forest Client Management System (FCMS) development guides, local environment setup, and engineering conventions.
+Central index for Forests Client Management System development guides, local environment setup, and engineering conventions.
 
 ## Local Setup & Infrastructure
 

@@ -1,6 +1,6 @@
 # External Integrations Index
 
-Documentation for services integrated with the Forest Client Management System.
+Documentation for services integrated with the Forests Client Management System.
 
 | Integration | Purpose | Protocol |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Team Delivery Framework
 
-This document consolidates the core engineering practices, conventions, and working agreements that guide our team’s delivery process for the Forest Client Management System (FCMS). As the project has evolved, this wiki serves as the single source of truth for how we plan, estimate, categorize, and execute work.
+This document consolidates the core engineering practices, conventions, and working agreements that guide our team’s delivery process for the Forests Client Management System. As the project has evolved, this wiki serves as the single source of truth for how we plan, estimate, categorize, and execute work.
 
 Here you’ll find our shared guidelines on:
 

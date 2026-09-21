@@ -1,6 +1,6 @@
 # CHES & Email Notification Service
 
-The Forest Client Management System uses the BC Government's **Common Hosted Email Service (CHES)** to dispatch transactional emails to applicants and ministry staff.
+The Forests Client Management System uses the BC Government's **Common Hosted Email Service (CHES)** to dispatch transactional emails to applicants and ministry staff.
 
 ---
 

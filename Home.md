@@ -1,6 +1,6 @@
-# Forest Client Management System (FCMS)
+# Forests Client Management System
 
-Welcome to the **Forest Client Management System (FCMS)** documentation wiki.
+Welcome to the **Forests Client Management System** documentation wiki.
 
 Client is the official repository of client information for the British Columbia Ministry of Forests. The ministry uses it to manage its business relationships with corporations, First Nations, and individuals. It enables staff to identify clients who do business with the ministry under [the Forest Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00).
 

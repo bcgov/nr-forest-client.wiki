@@ -2,7 +2,7 @@
 
 ## About This Wiki
 
-This wiki serves as the central documentation and knowledge base for the **Forest Client Management System (FCMS)**, maintained by the British Columbia Ministry of Forests.
+This wiki serves as the central documentation and knowledge base for the **Forests Client Management System**, maintained by the British Columbia Ministry of Forests.
 
 **Please Note:**
 - This wiki is a living document maintained by the development team and contributors.

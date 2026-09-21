@@ -1,6 +1,6 @@
 # Architecture Overview
 
-This document describes the high-level architecture, component topology, communication protocols, and security model of the **Forest Client Management System (FCMS)**.
+This document describes the high-level architecture, component topology, communication protocols, and security model of the **Forests Client Management System**.
 
 ---
 
