@@ -15,18 +15,19 @@ The backend test suite ensures reliability across reactive endpoints, business s
 ## Running Backend Tests
 
 ```bash
-# Run tests for main backend service
+# Run unit tests and Testcontainers integration tests
 cd backend
-mvn clean test
+mvn clean verify -P all-tests
 
-# Run tests for legacy Oracle service
 cd legacy
-mvn clean test
+mvn clean verify -P all-tests
 
-# Run tests for processor service
 cd processor
-mvn clean test
+mvn clean verify -P all-tests
 ```
+
+> [!NOTE]
+> Running `mvn clean verify -P all-tests` executes both unit tests and Testcontainers integration tests. To run only fast unit tests without starting Docker containers, execute `mvn clean test`.
 
 ---
 
